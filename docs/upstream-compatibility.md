@@ -98,11 +98,32 @@ deployment, or API contract change is required.
 
 Reviewed on 2026-10-13 using release notes and the complete tagged source comparison [14.20...14.21](https://github.com/cragstone/Pendragon/compare/14.20...14.21). Pendragon derives squire current age as `system.newAge` and can complete an individual Winter Phase after a group year advance. Module 0.12.6 maps the prepared squire age with the legacy `system.age` fallback, and synchronizes a linked Actor when that individual phase ends without advancing the Campaign Manager year again. Active Effects, Archetypes, character-creation, family age presentation, weapon hand states, history year attribution, and the Foundry v14 manifest do not alter the backend contract. No backend deployment is required; live Foundry and PostgreSQL checks remain unverified.
 
+## Pendragon 14.29
+
+Reviewed on 2026-12-01 using the published release notes and complete tagged
+source comparison [14.28...14.29](https://github.com/cragstone/Pendragon/compare/14.28...14.29).
+
+- The functional code change formats weapon damage with zero dice as its flat
+  modifier, rather than displaying `0D6`; it only changes the prepared display
+  string for a weapon Item. It does not change stored weapon, inventory, Actor,
+  or Item identity data consumed by the companion module.
+- Localization key ordering, historical changelog pruning, and the upstream
+  manifest version/download URL are non-contract changes. Winter Phase
+  completion, World Time/calendar flow, public Foundry v14 hooks and
+  Application APIs, and the family/history/horses/wounds/squires/inventory and
+  trait/passion/skill/Glory mappings are unchanged.
+- The upstream manifest remains Foundry v14-compatible (minimum and maximum
+  14; verified build 14.370). No module or backend implementation, API
+  contract, database migration, release, or deployment is required.
+
+Validation: all 49 module tests pass on dev-vm with Node 22.23.2. Live Foundry
+UI and PostgreSQL end-to-end checks remain unperformed.
+
 ## Reviewed baseline
 
-- Latest reviewed upstream release: 14.28
-- Upstream tag commit: 1cd276e09405c99c788ad9bd28d4bc142d0c522c
-- Review completed: 2026-11-24
+- Latest reviewed upstream release: 14.29
+- Upstream tag commit: 5944333638c84de296914db3e4c5ad7f3b25362a
+- Review completed: 2026-12-01
 - Companion module version reviewed: 0.12.7
 - Result: compatible with the 0.12.7 Winter Phase and family-label adapters
 
